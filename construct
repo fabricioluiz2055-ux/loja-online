@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabricio Construtora | Engenharia & Inovação</title>
+    <style>
+        /* RESET E CORES MODERNAS 2025 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #f39c12;
+            --dark: #121212;
+            --light: #f8f9fa;
+        }
+
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* HEADER E NAVEGAÇÃO */
+        header {
+            background: #ffffff;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--secondary); }
+
+        nav a { text-decoration: none; color: var(--dark); margin-left: 2rem; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--secondary); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(26, 42, 108, 0.8)), 
+                        url('images.unsplash.com') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem; }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); }
+
+        /* PORTFÓLIO (PROJETOS FAKE) */
+        .projects { padding: 80px 10%; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--primary); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card:hover { transform: scale(1.03); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-body h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .tag { background: #eef2f3; color: #555; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; }
+
+        /* FOOTER */
+        footer { background: var(--primary); color: white; padding: 40px 10%; text-align: center; margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+        }
+    </style>
+    <link href="fonts.googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">FABRICIO <span>CONSTRUTORA</span></a>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#">Serviços</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Construindo o Futuro Hoje</h1>
+        <p>Expertise técnica e inovação em cada metro quadrado. Transformamos visões em marcos arquitetônicos com a marca Fabricio de excelência.</p>
+        <a href="#projetos" class="btn">Conheça Nossas Obras</a>
+    </section>
+
+    <section class="projects" id="projetos">
+        <h2 class="section-title">Nossos Projetos</h2>
+        <div class="grid">
+            <!-- Projeto 1 -->
+            <div class="card">
+                <img src="images.unsplash.com" alt="Residencial Orion">
+                <div class="card-body">
+                    <span class="tag">Residencial</span>
+                    <h3>Edifício Orion</h3>
+                    <p>Condomínio de luxo com automação residencial completa e sustentabilidade.</p>
+                </div>
+            </div>
+            <!-- Projeto 2 -->
+            <div class="card">
+                <img src="images.unsplash.com" alt="Comercial Sky">
+                <div class="card-body">
+                    <span class="tag">Comercial</span>
+                    <h3>Sky Tower Business</h3>
+                    <p>O maior centro empresarial da região com design futurista e eficiente.</p>
+                </div>
+            </div>
+            <!-- Projeto 3 -->
+            <div class="card">
+                <img src="images.unsplash.com" alt="Plaza Shopping">
+                <div class="card-body">
+                    <span class="tag">Infraestrutura</span>
+                    <h3>Ponte de Integração</h3>
+                    <p>Obra de engenharia complexa para otimização do fluxo urbano local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fabricio Construtora - Todos os direitos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Desenvolvido com foco em Engenharia Civil e Design Moderno.</p>
+    </footer>
+
+</body>
+</html>
