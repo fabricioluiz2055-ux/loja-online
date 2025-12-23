@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance Beauty | Boutique de Perfumes</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GERAIS */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Playfair Display', serif; }
+        body { background-color: #0b0b0b; color: white; overflow: hidden; }
+
+        /* --- INTRODUÇÃO IMPACTANTE --- */
+        #intro {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease-out, visibility 1.5s;
+        }
+
+        .intro-content { text-align: center; }
+        
+        .intro-logo {
+            font-size: 3rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #d4af37, #fcf6ba, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 2s forwards 0.5s;
+        }
+
+        .intro-sub {
+            color: #888;
+            margin-top: 10px;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1.5s;
+        }
+
+        /* --- ESTRUTURA DA LOJA --- */
+        #main-store {
+            opacity: 0;
+            height: 100vh;
+            overflow-y: auto;
+            transition: opacity 2s ease-in;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('images.unsplash.com') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: #d4af37; text-decoration: none; }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 { font-size: 4rem; margin-bottom: 20px; }
+        
+        .btn-shop {
+            padding: 15px 40px;
+            border: 1px solid #d4af37;
+            background: transparent;
+            color: #d4af37;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-shop:hover { background: #d4af37; color: black; }
+
+        /* GRID DE PRODUTOS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 80px 50px;
+            background: rgba(11, 11, 11, 0.9);
+        }
+
+        .product-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover { transform: translateY(-10px); border: 1px solid #d4af37; }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 15px; }
+        .product-card h3 { color: #d4af37; margin-bottom: 10px; }
+        .price { font-weight: bold; font-size: 1.2rem; }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+    </style>
+    <!-- Importando Fonte Elegante -->
+    <link href="fonts.googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TELA DE INTRODUÇÃO -->
+    <div id="intro">
+        <div class="intro-content">
+            <h1 class="intro-logo">Elegance Perfumes</h1>
+            <p class="intro-sub">A essência da sofisticação</p>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL DA LOJA -->
+    <div id="main-store">
+        <header>
+            <a href="#" class="logo">ELEGANCE</a>
+            <nav>
+                <span style="margin-right: 20px; cursor: pointer;">Coleções</span>
+                <span style="cursor: pointer;">🛒 Carrinho</span>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h2>Sinta o Luxo em Cada Gota</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; max-width: 600px;">Descubra fragrâncias exclusivas que definem sua personalidade e elevam seus sentidos.</p>
+            <a href="#shop" class="btn-shop">Ver Coleção</a>
+        </section>
+
+        <div class="products" id="shop">
+            <div class="product-card">
+                <img src="images.unsplash.com" alt="Perfume 1">
+                <h3>Golden Night</h3>
+                <p class="price">R$ 450,00</p>
+            </div>
+            <div class="product-card">
+                <img src="images.unsplash.com" alt="Perfume 2">
+                <h3>Velvet Rose</h3>
+                <p class="price">R$ 380,00</p>
+            </div>
+            <div class="product-card">
+                <img src="images.unsplash.com" alt="Perfume 3">
+                <h3>Ocean Mist</h3>
+                <p class="price">R$ 320,00</p>
+            </div>
+            <div class="product-card">
+                <img src="images.unsplash.com" alt="Perfume 4">
+                <h3>Royal Oud</h3>
+                <p class="price">R$ 590,00</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para remover a intro e mostrar a loja
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro');
+                const store = document.getElementById('main-store');
+                
+                intro.style.opacity = '0';
+                intro.style.visibility = 'hidden';
+                
+                store.style.opacity = '1';
+                document.body.style.overflow = 'auto'; // Reativa o scroll
+            }, 4000); // A intro dura 4 segundos
+        });
+    </script>
+</body>
+</html>
